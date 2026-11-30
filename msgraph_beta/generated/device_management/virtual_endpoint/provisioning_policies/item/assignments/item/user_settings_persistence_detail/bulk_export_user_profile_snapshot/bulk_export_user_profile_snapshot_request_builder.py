@@ -33,10 +33,11 @@ class BulkExportUserProfileSnapshotRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: BulkExportUserProfileSnapshotPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CloudPcUserProfileBulkActionResult]:
         """
-        Invoke action bulkExportUserProfileSnapshot
+        Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CloudPcUserProfileBulkActionResult]
+        Find more info here: https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkexportuserprofilesnapshot?view=graph-rest-beta
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -56,7 +57,7 @@ class BulkExportUserProfileSnapshotRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: BulkExportUserProfileSnapshotPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Invoke action bulkExportUserProfileSnapshot
+        Export selected snapshots to a customer-managed Azure storage account as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. Use Get subscriptions and Get storage accounts to discover available storage accounts before you export the snapshots.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

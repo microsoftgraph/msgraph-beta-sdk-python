@@ -49,7 +49,7 @@ class PreviousVersionsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[PreviousVersionsRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyDefinitionVersionCollectionResponse]:
         """
-        Get previousVersions from admin
+        The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyDefinitionVersionCollectionResponse]
         """
@@ -92,7 +92,7 @@ class PreviousVersionsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[PreviousVersionsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get previousVersions from admin
+        The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -138,7 +138,7 @@ class PreviousVersionsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class PreviousVersionsRequestBuilderGetQueryParameters():
         """
-        Get previousVersions from admin
+        The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

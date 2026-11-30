@@ -49,9 +49,10 @@ class DefinitionsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[DefinitionsRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyDefinitionCollectionResponse]:
         """
-        Get definitions from admin
+        Get the deleted resourcePolicyDefinition objects retained in the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyDefinitionCollectionResponse]
+        Find more info here: https://learn.microsoft.com/graph/api/resourcepolicydeletableroot-list-definitions?view=graph-rest-beta
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -92,7 +93,7 @@ class DefinitionsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[DefinitionsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get definitions from admin
+        Get the deleted resourcePolicyDefinition objects retained in the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -138,7 +139,7 @@ class DefinitionsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class DefinitionsRequestBuilderGetQueryParameters():
         """
-        Get definitions from admin
+        Get the deleted resourcePolicyDefinition objects retained in the tenant.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

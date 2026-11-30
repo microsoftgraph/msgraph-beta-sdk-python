@@ -19,17 +19,17 @@ class PoliciesEvaluationDetail(AdditionalDataHolder, BackedModel, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
     # The appliedPolicyEffects property
     applied_policy_effects: Optional[PolicyEffects] = None
-    # The assignedPolicyDisplayName property
+    # The display name of the evaluated policy definition. Read-only.
     assigned_policy_display_name: Optional[str] = None
-    # The assignmentUniqueName property
+    # The unique name of the evaluated assignment. Read-only.
     assignment_unique_name: Optional[str] = None
-    # The enforcementMode property
+    # The enforcement mode of the evaluated assignment. Null for inline policy evaluations. Read-only. The possible values are: doNotEnforce, enforce, unknownFutureValue.
     enforcement_mode: Optional[EnforcementMode] = None
-    # The errorDetails property
+    # The loading or evaluation errors for this policy, or null when there are no errors. Read-only.
     error_details: Optional[PolicyEvaluationErrorDetail] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # The reasons property
+    # The client-facing reasons supplied by a successfully evaluated noncompliant policy. Returned only when detailed results are requested and the policy supplies reasons. Read-only.
     reasons: Optional[list[str]] = None
     
     @staticmethod

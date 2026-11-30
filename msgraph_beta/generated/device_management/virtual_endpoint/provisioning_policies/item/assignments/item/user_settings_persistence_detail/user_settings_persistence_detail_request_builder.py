@@ -56,9 +56,10 @@ class UserSettingsPersistenceDetailRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[UserSettingsPersistenceDetailRequestBuilderGetQueryParameters]] = None) -> Optional[CloudPCUserSettingsPersistenceDetail]:
         """
-        The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+        Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CloudPCUserSettingsPersistenceDetail]
+        Find more info here: https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-get?view=graph-rest-beta
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -76,10 +77,11 @@ class UserSettingsPersistenceDetailRequestBuilder(BaseRequestBuilder):
     
     async def patch(self,body: CloudPCUserSettingsPersistenceDetail, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CloudPCUserSettingsPersistenceDetail]:
         """
-        Update the navigation property userSettingsPersistenceDetail in deviceManagement
+        Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CloudPCUserSettingsPersistenceDetail]
+        Find more info here: https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-update?view=graph-rest-beta
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -134,7 +136,7 @@ class UserSettingsPersistenceDetailRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[UserSettingsPersistenceDetailRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+        Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -145,7 +147,7 @@ class UserSettingsPersistenceDetailRequestBuilder(BaseRequestBuilder):
     
     def to_patch_request_information(self,body: CloudPCUserSettingsPersistenceDetail, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Update the navigation property userSettingsPersistenceDetail in deviceManagement
+        Update the specific cloudPCUserSettingsPersistenceDetail object for the selected policy assignment.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
@@ -214,7 +216,7 @@ class UserSettingsPersistenceDetailRequestBuilder(BaseRequestBuilder):
     @dataclass
     class UserSettingsPersistenceDetailRequestBuilderGetQueryParameters():
         """
-        The assignment targeted user settings persistence for the provisioning policy. It allows user application data and Windows settings to be saved and applied between sessions.
+        Get a specific cloudPCUserSettingsPersistenceDetail under the selected policy assignment.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
