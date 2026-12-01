@@ -13,7 +13,7 @@ from .cloud_pc_user_profile_bulk_action_result import CloudPcUserProfileBulkActi
 class CloudPcUserProfileSnapshotCreateBulkActionResult(CloudPcUserProfileBulkActionResult, Parsable):
     # The OdataType property
     odata_type: Optional[str] = "#microsoft.graph.cloudPcUserProfileSnapshotCreateBulkActionResult"
-    # The failedCloudProfileIds property
+    # Indicates the cloud profile IDs that were rejected by the backend service due to input validation and did not launch. The collection is always present but is empty when no cloud profile IDs failed. Read-Only.
     failed_cloud_profile_ids: Optional[list[str]] = None
     
     @staticmethod

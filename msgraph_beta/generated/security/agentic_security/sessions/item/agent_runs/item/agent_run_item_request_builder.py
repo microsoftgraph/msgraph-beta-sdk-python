@@ -16,7 +16,6 @@ from warnings import warn
 if TYPE_CHECKING:
     from .......models.agent_run import AgentRun
     from .......models.o_data_errors.o_data_error import ODataError
-    from .messages.messages_request_builder import MessagesRequestBuilder
 
 class AgentRunItemRequestBuilder(BaseRequestBuilder):
     """
@@ -72,15 +71,6 @@ class AgentRunItemRequestBuilder(BaseRequestBuilder):
         if raw_url is None:
             raise TypeError("raw_url cannot be null.")
         return AgentRunItemRequestBuilder(self.request_adapter, raw_url)
-    
-    @property
-    def messages(self) -> MessagesRequestBuilder:
-        """
-        Provides operations to manage the messages property of the microsoft.graph.agentRun entity.
-        """
-        from .messages.messages_request_builder import MessagesRequestBuilder
-
-        return MessagesRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class AgentRunItemRequestBuilderGetQueryParameters():

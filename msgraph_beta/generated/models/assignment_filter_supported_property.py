@@ -19,6 +19,10 @@ class AssignmentFilterSupportedProperty(AdditionalDataHolder, BackedModel, Parsa
 
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
+    # The data platform entity used to source the property.
+    data_source_entity: Optional[str] = None
+    # The data platform property or expression used to source the property.
+    data_source_property: Optional[str] = None
     # The data type of the property.
     data_type: Optional[str] = None
     # Identifies the data source used to evaluate an assignment filter property.
@@ -59,6 +63,8 @@ class AssignmentFilterSupportedProperty(AdditionalDataHolder, BackedModel, Parsa
         from .assignment_filter_property_evaluation_source import AssignmentFilterPropertyEvaluationSource
 
         fields: dict[str, Callable[[Any], None]] = {
+            "dataSourceEntity": lambda n : setattr(self, 'data_source_entity', n.get_str_value()),
+            "dataSourceProperty": lambda n : setattr(self, 'data_source_property', n.get_str_value()),
             "dataType": lambda n : setattr(self, 'data_type', n.get_str_value()),
             "evaluationSource": lambda n : setattr(self, 'evaluation_source', n.get_enum_value(AssignmentFilterPropertyEvaluationSource)),
             "isCollection": lambda n : setattr(self, 'is_collection', n.get_bool_value()),

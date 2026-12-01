@@ -19,17 +19,17 @@ class PoliciesEvaluationResult(AdditionalDataHolder, BackedModel, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
     # The appliedPoliciesEffects property
     applied_policies_effects: Optional[PolicyEffects] = None
-    # The details property
+    # The per-policy evaluation results. Entries with errorDetails can be returned even when detailed successful results weren't requested. Read-only.
     details: Optional[list[PoliciesEvaluationDetail]] = None
     # The httpMethod property
     http_method: Optional[RequestHttpMethod] = None
-    # The isBlocked property
+    # Indicates whether the resource policy service would block the simulated request. Evaluation actions don't perform the simulated request. Read-only.
     is_blocked: Optional[bool] = None
-    # The message property
+    # A human-readable evaluation outcome or reason evaluation was skipped. A noncompliance message names at most four policy assignments and can append 'and others'. Read-only.
     message: Optional[str] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # The resourceUri property
+    # The URI of the request or resource that was evaluated. Read-only.
     resource_uri: Optional[str] = None
     
     @staticmethod

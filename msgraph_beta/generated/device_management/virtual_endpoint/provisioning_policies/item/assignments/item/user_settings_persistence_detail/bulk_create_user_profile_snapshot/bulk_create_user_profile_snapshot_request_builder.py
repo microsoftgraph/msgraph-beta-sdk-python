@@ -33,10 +33,11 @@ class BulkCreateUserProfileSnapshotRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: BulkCreateUserProfileSnapshotPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[CloudPcUserProfileBulkActionResult]:
         """
-        Invoke action bulkCreateUserProfileSnapshot
+        Trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CloudPcUserProfileBulkActionResult]
+        Find more info here: https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-bulkcreateuserprofilesnapshot?view=graph-rest-beta
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -56,7 +57,7 @@ class BulkCreateUserProfileSnapshotRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: BulkCreateUserProfileSnapshotPostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Invoke action bulkCreateUserProfileSnapshot
+        Trigger a manual snapshot for selected user settings persistence profiles as a long-running operation. This action is bound to the cloudPCUserSettingsPersistenceDetail entity. The created snapshots have snapshotType set to manual.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

@@ -51,7 +51,7 @@ class ResourcePolicyAssignmentUniqueNameItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyAssignment]:
         """
-        Get assignments from admin
+        The policy assignments in the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyAssignment]
         """
@@ -105,7 +105,7 @@ class ResourcePolicyAssignmentUniqueNameItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get assignments from admin
+        The policy assignments in the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -158,7 +158,7 @@ class ResourcePolicyAssignmentUniqueNameItemRequestBuilder(BaseRequestBuilder):
     @dataclass
     class ResourcePolicyAssignmentUniqueNameItemRequestBuilderGetQueryParameters():
         """
-        Get assignments from admin
+        The policy assignments in the tenant.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

@@ -16,6 +16,7 @@ from warnings import warn
 if TYPE_CHECKING:
     from ...models.entra_recovery_services.recovery import Recovery
     from ...models.o_data_errors.o_data_error import ODataError
+    from .configuration.configuration_request_builder import ConfigurationRequestBuilder
     from .jobs.jobs_request_builder import JobsRequestBuilder
     from .snapshots.snapshots_request_builder import SnapshotsRequestBuilder
 
@@ -139,6 +140,15 @@ class RecoveryRequestBuilder(BaseRequestBuilder):
         if raw_url is None:
             raise TypeError("raw_url cannot be null.")
         return RecoveryRequestBuilder(self.request_adapter, raw_url)
+    
+    @property
+    def configuration(self) -> ConfigurationRequestBuilder:
+        """
+        Provides operations to manage the configuration property of the microsoft.graph.entraRecoveryServices.recovery entity.
+        """
+        from .configuration.configuration_request_builder import ConfigurationRequestBuilder
+
+        return ConfigurationRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def jobs(self) -> JobsRequestBuilder:

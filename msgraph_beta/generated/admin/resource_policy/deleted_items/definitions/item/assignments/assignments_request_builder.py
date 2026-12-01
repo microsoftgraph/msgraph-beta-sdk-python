@@ -48,7 +48,7 @@ class AssignmentsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[AssignmentsRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyAssignmentCollectionResponse]:
         """
-        Get assignments from admin
+        The assignments for this definition. Read-only. Supports $expand.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyAssignmentCollectionResponse]
         """
@@ -68,7 +68,7 @@ class AssignmentsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[AssignmentsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get assignments from admin
+        The assignments for this definition. Read-only. Supports $expand.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -99,7 +99,7 @@ class AssignmentsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class AssignmentsRequestBuilderGetQueryParameters():
         """
-        Get assignments from admin
+        The assignments for this definition. Read-only. Supports $expand.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

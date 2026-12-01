@@ -32,9 +32,10 @@ class ResourcePolicyEvaluationEventItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[ResourcePolicyEvaluationEventItemRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyEvaluationEvent]:
         """
-        Get resourcePolicy from auditLogs
+        Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyEvaluationEvent]
+        Find more info here: https://learn.microsoft.com/graph/api/resourcepolicyevaluationevent-get?view=graph-rest-beta
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -52,7 +53,7 @@ class ResourcePolicyEvaluationEventItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[ResourcePolicyEvaluationEventItemRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get resourcePolicy from auditLogs
+        Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -74,7 +75,7 @@ class ResourcePolicyEvaluationEventItemRequestBuilder(BaseRequestBuilder):
     @dataclass
     class ResourcePolicyEvaluationEventItemRequestBuilderGetQueryParameters():
         """
-        Get resourcePolicy from auditLogs
+        Get a resourcePolicyEvaluationEvent object that represents an Entra Resource Policy (ERP) evaluation audit event. Events are retained for seven days with Microsoft Entra ID Free and 30 days with Microsoft Entra ID P1 or P2.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

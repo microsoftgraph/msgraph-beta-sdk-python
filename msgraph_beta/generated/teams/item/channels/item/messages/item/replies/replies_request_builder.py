@@ -52,7 +52,7 @@ class RepliesRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[RepliesRequestBuilderGetQueryParameters]] = None) -> Optional[ChatMessageCollectionResponse]:
         """
-        List all the replies to a message in a channel of a team. This method lists only the replies of the specified message, if any. To get the message itself, call get channel message.
+        List all the replies to a message in a channel of a team or in a chat. This method lists only the replies of the specified message, if any. To get the message itself, call Get chatMessage.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ChatMessageCollectionResponse]
         Find more info here: https://learn.microsoft.com/graph/api/chatmessage-list-replies?view=graph-rest-beta
@@ -73,7 +73,7 @@ class RepliesRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: ChatMessage, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ChatMessage]:
         """
-        Send a new reply to a chatMessage in a specified channel.
+        Send a new reply to a chatMessage in a specified channel or chat.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ChatMessage]
@@ -97,7 +97,7 @@ class RepliesRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[RepliesRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        List all the replies to a message in a channel of a team. This method lists only the replies of the specified message, if any. To get the message itself, call get channel message.
+        List all the replies to a message in a channel of a team or in a chat. This method lists only the replies of the specified message, if any. To get the message itself, call Get chatMessage.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -108,7 +108,7 @@ class RepliesRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: ChatMessage, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Send a new reply to a chatMessage in a specified channel.
+        Send a new reply to a chatMessage in a specified channel or chat.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
@@ -170,7 +170,7 @@ class RepliesRequestBuilder(BaseRequestBuilder):
     @dataclass
     class RepliesRequestBuilderGetQueryParameters():
         """
-        List all the replies to a message in a channel of a team. This method lists only the replies of the specified message, if any. To get the message itself, call get channel message.
+        List all the replies to a message in a channel of a team or in a chat. This method lists only the replies of the specified message, if any. To get the message itself, call Get chatMessage.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

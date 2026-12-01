@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from .....models.configuration_monitor import ConfigurationMonitor
     from .....models.o_data_errors.o_data_error import ODataError
     from .baseline.baseline_request_builder import BaselineRequestBuilder
+    from .template.template_request_builder import TemplateRequestBuilder
 
 class ConfigurationMonitorItemRequestBuilder(BaseRequestBuilder):
     """
@@ -150,6 +151,15 @@ class ConfigurationMonitorItemRequestBuilder(BaseRequestBuilder):
         from .baseline.baseline_request_builder import BaselineRequestBuilder
 
         return BaselineRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def template(self) -> TemplateRequestBuilder:
+        """
+        Provides operations to manage the template property of the microsoft.graph.configurationMonitor entity.
+        """
+        from .template.template_request_builder import TemplateRequestBuilder
+
+        return TemplateRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class ConfigurationMonitorItemRequestBuilderDeleteRequestConfiguration(RequestConfiguration[QueryParameters]):

@@ -12,13 +12,13 @@ class PolicyEvaluationErrorDetail(AdditionalDataHolder, BackedModel, Parsable):
 
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
-    # The applicabilityEvaluationError property
+    # The error from evaluating policy applicability, or null when no applicability error occurred.
     applicability_evaluation_error: Optional[str] = None
-    # The effectEvaluationError property
+    # The error from evaluating the policy effect, or null when no effect evaluation error occurred.
     effect_evaluation_error: Optional[str] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # The policyLoadingError property
+    # The error from loading the policy, or null when no loading error occurred.
     policy_loading_error: Optional[str] = None
     
     @staticmethod

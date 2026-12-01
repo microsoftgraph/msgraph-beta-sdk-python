@@ -51,7 +51,7 @@ class CloudPcUserProfileSnapshotItemRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[CloudPcUserProfileSnapshotItemRequestBuilderGetQueryParameters]] = None) -> Optional[CloudPcUserProfileSnapshot]:
         """
-        Get userProfileSnapshots from deviceManagement
+        The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[CloudPcUserProfileSnapshot]
         """
@@ -105,7 +105,7 @@ class CloudPcUserProfileSnapshotItemRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[CloudPcUserProfileSnapshotItemRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get userProfileSnapshots from deviceManagement
+        The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -158,7 +158,7 @@ class CloudPcUserProfileSnapshotItemRequestBuilder(BaseRequestBuilder):
     @dataclass
     class CloudPcUserProfileSnapshotItemRequestBuilderGetQueryParameters():
         """
-        Get userProfileSnapshots from deviceManagement
+        The collection of point-in-time snapshots of user settings persistence cloud profiles for this assignment. Snapshots are created either automatically by the background service based on snapshotConfiguration, or manually triggered by an IT admin via the bulkCreateUserProfileSnapshot action.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

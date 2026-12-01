@@ -48,9 +48,10 @@ class BuiltInDefinitionsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[BuiltInDefinitionsRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyDefinitionCollectionResponse]:
         """
-        Get builtInDefinitions from admin
+        Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyDefinitionCollectionResponse]
+        Find more info here: https://learn.microsoft.com/graph/api/resourcepolicyroot-list-builtindefinitions?view=graph-rest-beta
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -68,7 +69,7 @@ class BuiltInDefinitionsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[BuiltInDefinitionsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get builtInDefinitions from admin
+        Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -99,7 +100,7 @@ class BuiltInDefinitionsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class BuiltInDefinitionsRequestBuilderGetQueryParameters():
         """
-        Get builtInDefinitions from admin
+        Get the read-only, Microsoft-authored built-in resourcePolicyDefinition objects available to the tenant.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
