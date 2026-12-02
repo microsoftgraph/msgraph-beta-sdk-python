@@ -49,9 +49,10 @@ class DefinitionsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[DefinitionsRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyDefinitionCollectionResponse]:
         """
-        Get definitions from admin
+        Get the customer-authored resourcePolicyDefinition objects in the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyDefinitionCollectionResponse]
+        Find more info here: https://learn.microsoft.com/graph/api/resourcepolicyroot-list-definitions?view=graph-rest-beta
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -69,10 +70,11 @@ class DefinitionsRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: ResourcePolicyDefinition, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ResourcePolicyDefinition]:
         """
-        Create new navigation property to definitions for admin
+        Create a new resourcePolicyDefinition object. Supply a customer-authored Rego policy as JSON or plain text. For JSON requests, supply uniqueName and the JSON-escaped Rego text in rule.policy. For plain-text create requests, supply the Rego policy as the entire body; the service derives uniqueName from the package name. The service extracts the definition's unique name and semantic version from the Rego package name, and its descriptive metadata, parameter schema, and applicability information from metadata. Microsoft-authored built-in definitions are read-only. Creating a definition doesn't activate it. To apply the policy, create a resourcePolicyAssignment that references a specific definition version and specifies parameter values, enabled status, and enforcement mode. For policy structure, metadata, parameters, and examples, see Author policies with Rego.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyDefinition]
+        Find more info here: https://learn.microsoft.com/graph/api/resourcepolicydefinition-create?view=graph-rest-beta
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -92,7 +94,7 @@ class DefinitionsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[DefinitionsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get definitions from admin
+        Get the customer-authored resourcePolicyDefinition objects in the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -103,7 +105,7 @@ class DefinitionsRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: ResourcePolicyDefinition, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Create new navigation property to definitions for admin
+        Create a new resourcePolicyDefinition object. Supply a customer-authored Rego policy as JSON or plain text. For JSON requests, supply uniqueName and the JSON-escaped Rego text in rule.policy. For plain-text create requests, supply the Rego policy as the entire body; the service derives uniqueName from the package name. The service extracts the definition's unique name and semantic version from the Rego package name, and its descriptive metadata, parameter schema, and applicability information from metadata. Microsoft-authored built-in definitions are read-only. Creating a definition doesn't activate it. To apply the policy, create a resourcePolicyAssignment that references a specific definition version and specifies parameter values, enabled status, and enforcement mode. For policy structure, metadata, parameters, and examples, see Author policies with Rego.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
@@ -138,7 +140,7 @@ class DefinitionsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class DefinitionsRequestBuilderGetQueryParameters():
         """
-        Get definitions from admin
+        Get the customer-authored resourcePolicyDefinition objects in the tenant.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

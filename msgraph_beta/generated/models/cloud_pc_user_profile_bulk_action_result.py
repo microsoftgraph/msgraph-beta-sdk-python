@@ -16,11 +16,11 @@ class CloudPcUserProfileBulkActionResult(AdditionalDataHolder, BackedModel, Pars
 
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
-    # The failedCount property
+    # Indicates the number of input IDs that the backend service rejected during input validation, which prevented the corresponding operations from starting. Read-only.
     failed_count: Optional[int] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # The totalCount property
+    # Indicates the total number of distinct input IDs the service attempted to act on. Read-Only.
     total_count: Optional[int] = None
     
     @staticmethod

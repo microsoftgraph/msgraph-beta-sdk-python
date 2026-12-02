@@ -22,7 +22,7 @@ class CloudPCUserSettingsPersistenceProfile(AdditionalDataHolder, BackedModel, P
     last_profile_attached_date_time: Optional[datetime.datetime] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # The profileDiskEncryptionType property
+    # The cloud profile disk encryption type of this cloud profile. Possible values: platformManagedKey, customerManagedKey. Default: platformManagedKey. Read-Only.
     profile_disk_encryption_type: Optional[CloudPcDiskEncryptionType] = None
     # Indicates the unique identifier of the Cloud PC user settings persistence profile for the selected Cloud PC user settings persistence. Required. Read-only.
     profile_id: Optional[str] = None
@@ -30,7 +30,7 @@ class CloudPCUserSettingsPersistenceProfile(AdditionalDataHolder, BackedModel, P
     profile_size_in_g_b: Optional[int] = None
     # The status property
     status: Optional[CloudPCUserSettingsPersistenceProfileStatus] = None
-    # The usageDetail property
+    # The usage detail of the cloud profile for a specific user, including the current used size and the last sync time. Read-Only.
     usage_detail: Optional[CloudPCUserSettingsPersistenceProfileUsageDetail] = None
     # The user principal name of the owner of the cloud profile. For example, connie@contoso.com. Required. Read-only.
     user_principal_name: Optional[str] = None

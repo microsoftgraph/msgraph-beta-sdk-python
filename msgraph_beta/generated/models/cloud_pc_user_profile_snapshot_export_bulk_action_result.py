@@ -13,7 +13,7 @@ from .cloud_pc_user_profile_bulk_action_result import CloudPcUserProfileBulkActi
 class CloudPcUserProfileSnapshotExportBulkActionResult(CloudPcUserProfileBulkActionResult, Parsable):
     # The OdataType property
     odata_type: Optional[str] = "#microsoft.graph.cloudPcUserProfileSnapshotExportBulkActionResult"
-    # The failedSnapshotIds property
+    # Indicates the snapshot IDs that were rejected by the backend service due to input validation and didn't launch. The collection is always present but is empty when no snapshot IDs failed. Read-Only.
     failed_snapshot_ids: Optional[list[str]] = None
     
     @staticmethod

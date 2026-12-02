@@ -35,9 +35,10 @@ class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilder(B
     
     async def get(self,request_configuration: Optional[RequestConfiguration[RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetQueryParameters]] = None) -> Optional[RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse]:
         """
-        Invoke function retrieveUserSettingsPersistenceProfiles
+        Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[RetrieveUserSettingsPersistenceProfilesWithConfigurationIdGetResponse]
+        Find more info here: https://learn.microsoft.com/graph/api/cloudpcusersettingspersistencedetail-retrieveusersettingspersistenceprofiles?view=graph-rest-beta
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -55,7 +56,7 @@ class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilder(B
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Invoke function retrieveUserSettingsPersistenceProfiles
+        Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -77,7 +78,7 @@ class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilder(B
     @dataclass
     class RetrieveUserSettingsPersistenceProfilesWithConfigurationIdRequestBuilderGetQueryParameters():
         """
-        Invoke function retrieveUserSettingsPersistenceProfiles
+        Retrieve the user storage list for Cloud PC user settings persistence under the selected Cloud PC policy assignment.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

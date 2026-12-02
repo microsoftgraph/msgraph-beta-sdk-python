@@ -57,7 +57,7 @@ class ResourcePolicyRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[ResourcePolicyRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyRoot]:
         """
-        Get resourcePolicy from admin
+        The resource policy definitions, assignments, configuration, and evaluation functionality.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyRoot]
         """
@@ -111,7 +111,7 @@ class ResourcePolicyRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[ResourcePolicyRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get resourcePolicy from admin
+        The resource policy definitions, assignments, configuration, and evaluation functionality.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -218,7 +218,7 @@ class ResourcePolicyRequestBuilder(BaseRequestBuilder):
     @dataclass
     class ResourcePolicyRequestBuilderGetQueryParameters():
         """
-        Get resourcePolicy from admin
+        The resource policy definitions, assignments, configuration, and evaluation functionality.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
