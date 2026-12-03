@@ -55,7 +55,7 @@ class Admin(AdditionalDataHolder, BackedModel, Parsable):
     people: Optional[PeopleAdminSettings] = None
     # A container for administrative resources to manage reports.
     report_settings: Optional[AdminReportSettings] = None
-    # The resourcePolicy property
+    # The resource policy definitions, assignments, configuration, and evaluation functionality.
     resource_policy: Optional[ResourcePolicyRoot] = None
     # A container for service communications resources. Read-only.
     service_announcement: Optional[ServiceAnnouncement] = None

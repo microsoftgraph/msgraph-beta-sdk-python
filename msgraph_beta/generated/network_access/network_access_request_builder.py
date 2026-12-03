@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     from .threat_intelligence_policies.threat_intelligence_policies_request_builder import ThreatIntelligencePoliciesRequestBuilder
     from .tls.tls_request_builder import TlsRequestBuilder
     from .tls_inspection_policies.tls_inspection_policies_request_builder import TlsInspectionPoliciesRequestBuilder
+    from .web_filtering_policies.web_filtering_policies_request_builder import WebFilteringPoliciesRequestBuilder
 
 class NetworkAccessRequestBuilder(BaseRequestBuilder):
     """
@@ -258,6 +259,15 @@ class NetworkAccessRequestBuilder(BaseRequestBuilder):
         from .tls_inspection_policies.tls_inspection_policies_request_builder import TlsInspectionPoliciesRequestBuilder
 
         return TlsInspectionPoliciesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def web_filtering_policies(self) -> WebFilteringPoliciesRequestBuilder:
+        """
+        Provides operations to manage the webFilteringPolicies property of the microsoft.graph.networkaccess.networkAccessRoot entity.
+        """
+        from .web_filtering_policies.web_filtering_policies_request_builder import WebFilteringPoliciesRequestBuilder
+
+        return WebFilteringPoliciesRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class NetworkAccessRequestBuilderGetQueryParameters():

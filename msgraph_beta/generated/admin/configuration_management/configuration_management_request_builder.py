@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from .configuration_monitors.configuration_monitors_request_builder import ConfigurationMonitorsRequestBuilder
     from .configuration_snapshots.configuration_snapshots_request_builder import ConfigurationSnapshotsRequestBuilder
     from .configuration_snapshot_jobs.configuration_snapshot_jobs_request_builder import ConfigurationSnapshotJobsRequestBuilder
+    from .configuration_templates.configuration_templates_request_builder import ConfigurationTemplatesRequestBuilder
 
 class ConfigurationManagementRequestBuilder(BaseRequestBuilder):
     """
@@ -69,5 +70,14 @@ class ConfigurationManagementRequestBuilder(BaseRequestBuilder):
         from .configuration_snapshots.configuration_snapshots_request_builder import ConfigurationSnapshotsRequestBuilder
 
         return ConfigurationSnapshotsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def configuration_templates(self) -> ConfigurationTemplatesRequestBuilder:
+        """
+        Provides operations to manage the configurationTemplates property of the microsoft.graph.configurationManagement entity.
+        """
+        from .configuration_templates.configuration_templates_request_builder import ConfigurationTemplatesRequestBuilder
+
+        return ConfigurationTemplatesRequestBuilder(self.request_adapter, self.path_parameters)
     
 

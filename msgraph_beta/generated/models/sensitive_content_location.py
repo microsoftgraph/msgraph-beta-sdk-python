@@ -6,6 +6,7 @@ from kiota_abstractions.store import BackedModel, BackingStore, BackingStoreFact
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .classification_grading_content_location import ClassificationGradingContentLocation
     from .sensitive_content_evidence import SensitiveContentEvidence
 
 @dataclass
@@ -37,6 +38,17 @@ class SensitiveContentLocation(AdditionalDataHolder, BackedModel, Parsable):
         """
         if parse_node is None:
             raise TypeError("parse_node cannot be null.")
+        try:
+            child_node = parse_node.get_child_node("@odata.type")
+            mapping_value = child_node.get_str_value() if child_node else None
+        except AttributeError:
+            mapping_value = None
+        if not mapping_value:
+            return SensitiveContentLocation()
+        if mapping_value.casefold() == "#microsoft.graph.classificationGradingContentLocation".casefold():
+            from .classification_grading_content_location import ClassificationGradingContentLocation
+
+            return ClassificationGradingContentLocation()
         return SensitiveContentLocation()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
@@ -44,8 +56,10 @@ class SensitiveContentLocation(AdditionalDataHolder, BackedModel, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
+        from .classification_grading_content_location import ClassificationGradingContentLocation
         from .sensitive_content_evidence import SensitiveContentEvidence
 
+        from .classification_grading_content_location import ClassificationGradingContentLocation
         from .sensitive_content_evidence import SensitiveContentEvidence
 
         fields: dict[str, Callable[[Any], None]] = {

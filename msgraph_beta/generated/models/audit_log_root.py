@@ -35,7 +35,7 @@ class AuditLogRoot(AdditionalDataHolder, BackedModel, Parsable):
     odata_type: Optional[str] = None
     # Represents an action performed by the Microsoft Entra provisioning service and its associated properties.
     provisioning: Optional[list[ProvisioningObjectSummary]] = None
-    # The resourcePolicy property
+    # Represents Entra Resource Policy evaluation audit events for Microsoft Graph requests. Read-only.
     resource_policy: Optional[list[ResourcePolicyEvaluationEvent]] = None
     # Represents the number of sign-in events for a specific application.
     sign_in_events_app_summary: Optional[list[SignInEventsAppActivity]] = None

@@ -19,7 +19,6 @@ if TYPE_CHECKING:
     from .agent_runs.agent_runs_request_builder import AgentRunsRequestBuilder
     from .cancel.cancel_request_builder import CancelRequestBuilder
     from .inputs.inputs_request_builder import InputsRequestBuilder
-    from .messages.messages_request_builder import MessagesRequestBuilder
     from .outputs.outputs_request_builder import OutputsRequestBuilder
     from .playbook_definition.playbook_definition_request_builder import PlaybookDefinitionRequestBuilder
 
@@ -104,15 +103,6 @@ class InvestigationSessionItemRequestBuilder(BaseRequestBuilder):
         from .inputs.inputs_request_builder import InputsRequestBuilder
 
         return InputsRequestBuilder(self.request_adapter, self.path_parameters)
-    
-    @property
-    def messages(self) -> MessagesRequestBuilder:
-        """
-        Provides operations to manage the messages property of the microsoft.graph.investigationSession entity.
-        """
-        from .messages.messages_request_builder import MessagesRequestBuilder
-
-        return MessagesRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def outputs(self) -> OutputsRequestBuilder:

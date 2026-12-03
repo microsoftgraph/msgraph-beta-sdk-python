@@ -19,6 +19,8 @@ if TYPE_CHECKING:
     from ....models.o_data_errors.o_data_error import ODataError
     from .count.count_request_builder import CountRequestBuilder
     from .item.cloud_pc_managed_license_item_request_builder import CloudPcManagedLicenseItemRequestBuilder
+    from .retrieve_managed_license_operation_with_operation_request_id.retrieve_managed_license_operation_with_operation_request_id_request_builder import RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder
+    from .submit_managed_license_operation.submit_managed_license_operation_request_builder import SubmitManagedLicenseOperationRequestBuilder
 
 class ManagedLicensesRequestBuilder(BaseRequestBuilder):
     """
@@ -91,6 +93,18 @@ class ManagedLicensesRequestBuilder(BaseRequestBuilder):
 
         return await self.request_adapter.send_async(request_info, CloudPcManagedLicense, error_mapping)
     
+    def retrieve_managed_license_operation_with_operation_request_id(self,operation_request_id: str) -> RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder:
+        """
+        Provides operations to call the retrieveManagedLicenseOperation method.
+        param operation_request_id: Usage: operationRequestId='{operationRequestId}'
+        Returns: RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder
+        """
+        if operation_request_id is None:
+            raise TypeError("operation_request_id cannot be null.")
+        from .retrieve_managed_license_operation_with_operation_request_id.retrieve_managed_license_operation_with_operation_request_id_request_builder import RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder
+
+        return RetrieveManagedLicenseOperationWithOperationRequestIdRequestBuilder(self.request_adapter, self.path_parameters, operation_request_id)
+    
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[ManagedLicensesRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
         Get information about cloudPcManagedLicense objects that the Cloud PC service manages directly.
@@ -135,6 +149,15 @@ class ManagedLicensesRequestBuilder(BaseRequestBuilder):
         from .count.count_request_builder import CountRequestBuilder
 
         return CountRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def submit_managed_license_operation(self) -> SubmitManagedLicenseOperationRequestBuilder:
+        """
+        Provides operations to call the submitManagedLicenseOperation method.
+        """
+        from .submit_managed_license_operation.submit_managed_license_operation_request_builder import SubmitManagedLicenseOperationRequestBuilder
+
+        return SubmitManagedLicenseOperationRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class ManagedLicensesRequestBuilderGetQueryParameters():
