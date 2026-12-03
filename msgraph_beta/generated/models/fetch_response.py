@@ -12,11 +12,11 @@ class FetchResponse(AdditionalDataHolder, BackedModel, Parsable):
 
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
-    # The code property
+    # The HTTP status code returned by the simulated fetch.
     code: Optional[int] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # The relativePathUri property
+    # The exact relative URI used to match a simulated fetch call.
     relative_path_uri: Optional[str] = None
     
     @staticmethod

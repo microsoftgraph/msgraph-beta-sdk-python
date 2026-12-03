@@ -32,10 +32,11 @@ class RestoreRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: RestorePostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> None:
         """
-        Invoke action restore
+        Restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot's data. Restore can happen within the same policy or across different policies.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: None
+        Find more info here: https://learn.microsoft.com/graph/api/cloudpcuserprofilesnapshot-restore?view=graph-rest-beta
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -53,7 +54,7 @@ class RestoreRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: RestorePostRequestBody, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Invoke action restore
+        Restore a user settings persistence profile from the bound snapshot as a long-running operation. This action is bound to a single cloudPcUserProfileSnapshot entity, identified by its id in the URL. This API overwrites the current profile data with the snapshot's data. Restore can happen within the same policy or across different policies.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

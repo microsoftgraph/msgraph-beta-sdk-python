@@ -13,11 +13,11 @@ class CloudPCUserSettingsPersistenceProfileUsageDetail(AdditionalDataHolder, Bac
 
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
-    # The lastUsedSizeSyncDateTime property
+    # The last time the user settings persistence profile size was synchronized. For example, midnight UTC on Jan 1, 2025 looks like this: 2025-01-01T00:00:00Z. Read-Only.
     last_used_size_sync_date_time: Optional[datetime.datetime] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # The profileUsedSizeInGB property
+    # Indicates the size in gigabytes of the cloud profile for a specific user. For example, 10 GB used size returns 10 as a response. Read-Only.
     profile_used_size_in_g_b: Optional[float] = None
     
     @staticmethod

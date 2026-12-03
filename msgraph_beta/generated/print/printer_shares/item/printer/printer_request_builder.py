@@ -32,7 +32,7 @@ class PrinterRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[PrinterRequestBuilderGetQueryParameters]] = None) -> Optional[Printer]:
         """
-        The printer that this printer share is related to.
+        The printer associated with this printer share.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[Printer]
         """
@@ -53,7 +53,7 @@ class PrinterRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[PrinterRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        The printer that this printer share is related to.
+        The printer associated with this printer share.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -77,7 +77,7 @@ class PrinterRequestBuilder(BaseRequestBuilder):
     @dataclass
     class PrinterRequestBuilderGetQueryParameters():
         """
-        The printer that this printer share is related to.
+        The printer associated with this printer share.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

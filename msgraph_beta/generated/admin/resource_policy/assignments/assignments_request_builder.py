@@ -49,9 +49,10 @@ class AssignmentsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[AssignmentsRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyAssignmentCollectionResponse]:
         """
-        Get assignments from admin
+        Get the resourcePolicyAssignment objects in the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyAssignmentCollectionResponse]
+        Find more info here: https://learn.microsoft.com/graph/api/resourcepolicyroot-list-assignments?view=graph-rest-beta
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -69,10 +70,11 @@ class AssignmentsRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: ResourcePolicyAssignment, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[ResourcePolicyAssignment]:
         """
-        Create new navigation property to assignments for admin
+        Create a new resourcePolicyAssignment object.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyAssignment]
+        Find more info here: https://learn.microsoft.com/graph/api/resourcepolicyassignment-create?view=graph-rest-beta
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -92,7 +94,7 @@ class AssignmentsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[AssignmentsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get assignments from admin
+        Get the resourcePolicyAssignment objects in the tenant.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -103,7 +105,7 @@ class AssignmentsRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: ResourcePolicyAssignment, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Create new navigation property to assignments for admin
+        Create a new resourcePolicyAssignment object.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
@@ -138,7 +140,7 @@ class AssignmentsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class AssignmentsRequestBuilderGetQueryParameters():
         """
-        Get assignments from admin
+        Get the resourcePolicyAssignment objects in the tenant.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

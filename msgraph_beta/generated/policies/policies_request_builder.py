@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from .activity_based_timeout_policies.activity_based_timeout_policies_request_builder import ActivityBasedTimeoutPoliciesRequestBuilder
     from .admin_consent_request_policy.admin_consent_request_policy_request_builder import AdminConsentRequestPolicyRequestBuilder
     from .app_management_policies.app_management_policies_request_builder import AppManagementPoliciesRequestBuilder
+    from .authentication_feature_toggle_policy.authentication_feature_toggle_policy_request_builder import AuthenticationFeatureTogglePolicyRequestBuilder
     from .authentication_flows_policy.authentication_flows_policy_request_builder import AuthenticationFlowsPolicyRequestBuilder
     from .authentication_methods_policy.authentication_methods_policy_request_builder import AuthenticationMethodsPolicyRequestBuilder
     from .authentication_strength_policies.authentication_strength_policies_request_builder import AuthenticationStrengthPoliciesRequestBuilder
@@ -177,6 +178,15 @@ class PoliciesRequestBuilder(BaseRequestBuilder):
         from .app_management_policies.app_management_policies_request_builder import AppManagementPoliciesRequestBuilder
 
         return AppManagementPoliciesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def authentication_feature_toggle_policy(self) -> AuthenticationFeatureTogglePolicyRequestBuilder:
+        """
+        Provides operations to manage the authenticationFeatureTogglePolicy property of the microsoft.graph.policyRoot entity.
+        """
+        from .authentication_feature_toggle_policy.authentication_feature_toggle_policy_request_builder import AuthenticationFeatureTogglePolicyRequestBuilder
+
+        return AuthenticationFeatureTogglePolicyRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def authentication_flows_policy(self) -> AuthenticationFlowsPolicyRequestBuilder:

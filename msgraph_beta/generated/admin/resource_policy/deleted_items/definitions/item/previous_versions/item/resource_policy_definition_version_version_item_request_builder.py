@@ -50,7 +50,7 @@ class ResourcePolicyDefinitionVersionVersionItemRequestBuilder(BaseRequestBuilde
     
     async def get(self,request_configuration: Optional[RequestConfiguration[ResourcePolicyDefinitionVersionVersionItemRequestBuilderGetQueryParameters]] = None) -> Optional[ResourcePolicyDefinitionVersion]:
         """
-        Get previousVersions from admin
+        The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[ResourcePolicyDefinitionVersion]
         """
@@ -104,7 +104,7 @@ class ResourcePolicyDefinitionVersionVersionItemRequestBuilder(BaseRequestBuilde
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[ResourcePolicyDefinitionVersionVersionItemRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get previousVersions from admin
+        The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -148,7 +148,7 @@ class ResourcePolicyDefinitionVersionVersionItemRequestBuilder(BaseRequestBuilde
     @dataclass
     class ResourcePolicyDefinitionVersionVersionItemRequestBuilderGetQueryParameters():
         """
-        Get previousVersions from admin
+        The previous versions of an active customer-authored or built-in definition. Read-only. Supports $expand.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

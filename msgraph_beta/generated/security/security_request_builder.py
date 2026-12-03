@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     from .domain_security_profiles.domain_security_profiles_request_builder import DomainSecurityProfilesRequestBuilder
     from .file_security_profiles.file_security_profiles_request_builder import FileSecurityProfilesRequestBuilder
     from .host_security_profiles.host_security_profiles_request_builder import HostSecurityProfilesRequestBuilder
+    from .hunting_saved_functions.hunting_saved_functions_request_builder import HuntingSavedFunctionsRequestBuilder
     from .identities.identities_request_builder import IdentitiesRequestBuilder
     from .incidents.incidents_request_builder import IncidentsRequestBuilder
     from .incident_tasks.incident_tasks_request_builder import IncidentTasksRequestBuilder
@@ -296,6 +297,15 @@ class SecurityRequestBuilder(BaseRequestBuilder):
         from .host_security_profiles.host_security_profiles_request_builder import HostSecurityProfilesRequestBuilder
 
         return HostSecurityProfilesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def hunting_saved_functions(self) -> HuntingSavedFunctionsRequestBuilder:
+        """
+        Provides operations to manage the huntingSavedFunctions property of the microsoft.graph.security entity.
+        """
+        from .hunting_saved_functions.hunting_saved_functions_request_builder import HuntingSavedFunctionsRequestBuilder
+
+        return HuntingSavedFunctionsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def identities(self) -> IdentitiesRequestBuilder:
