@@ -51,7 +51,7 @@ class CommunicationsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[CommunicationsRequestBuilderGetQueryParameters]] = None) -> Optional[UserCloudCommunication]:
         """
-        The user's communications settings on Teams.
+        The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[UserCloudCommunication]
         """
@@ -105,7 +105,7 @@ class CommunicationsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[CommunicationsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        The user's communications settings on Teams.
+        The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -158,7 +158,7 @@ class CommunicationsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class CommunicationsRequestBuilderGetQueryParameters():
         """
-        The user's communications settings on Teams.
+        The user's communications settings on Teams. The userCloudCommunication resource is deprecated and will stop returning data on December 31, 2026. For administrative scenarios, use Get-CsUserCallingSettings to view delegates and delegators instead.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """

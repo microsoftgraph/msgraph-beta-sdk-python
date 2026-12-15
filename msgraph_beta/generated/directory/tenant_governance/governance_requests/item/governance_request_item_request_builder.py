@@ -72,7 +72,7 @@ class GovernanceRequestItemRequestBuilder(BaseRequestBuilder):
     
     async def patch(self,body: GovernanceRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[GovernanceRequest]:
         """
-        Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+        Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GovernanceRequest]
@@ -118,7 +118,7 @@ class GovernanceRequestItemRequestBuilder(BaseRequestBuilder):
     
     def to_patch_request_information(self,body: GovernanceRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status.
+        Update the status property of a governanceRequest to accept or reject the governance request. Only the governed tenant can update the request status. Accepting an initial request creates a governance relationship. Accepting a renewal request renews the existing relationship. If the policy defines a lifetime, the relationship expiration is calculated from the time of acceptance, not the previous expiration. To read the expiration, get the governance relationship.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

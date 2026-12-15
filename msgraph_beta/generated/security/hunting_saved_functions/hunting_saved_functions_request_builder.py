@@ -49,9 +49,10 @@ class HuntingSavedFunctionsRequestBuilder(BaseRequestBuilder):
     
     async def get(self,request_configuration: Optional[RequestConfiguration[HuntingSavedFunctionsRequestBuilderGetQueryParameters]] = None) -> Optional[HuntingSavedFunctionCollectionResponse]:
         """
-        Get huntingSavedFunctions from security
+        Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[HuntingSavedFunctionCollectionResponse]
+        Find more info here: https://learn.microsoft.com/graph/api/security-list-huntingsavedfunctions?view=graph-rest-beta
         """
         request_info = self.to_get_request_information(
             request_configuration
@@ -69,10 +70,11 @@ class HuntingSavedFunctionsRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: HuntingSavedFunction, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[HuntingSavedFunction]:
         """
-        Create new navigation property to huntingSavedFunctions for security
+        Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[HuntingSavedFunction]
+        Find more info here: https://learn.microsoft.com/graph/api/security-post-huntingsavedfunctions?view=graph-rest-beta
         """
         if body is None:
             raise TypeError("body cannot be null.")
@@ -92,7 +94,7 @@ class HuntingSavedFunctionsRequestBuilder(BaseRequestBuilder):
     
     def to_get_request_information(self,request_configuration: Optional[RequestConfiguration[HuntingSavedFunctionsRequestBuilderGetQueryParameters]] = None) -> RequestInformation:
         """
-        Get huntingSavedFunctions from security
+        Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
         """
@@ -103,7 +105,7 @@ class HuntingSavedFunctionsRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: HuntingSavedFunction, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Create new navigation property to huntingSavedFunctions for security
+        Create a huntingSavedFunction with a caller-provided, immutable ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can create only shared organizational functions and must set isShared to true.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation
@@ -138,7 +140,7 @@ class HuntingSavedFunctionsRequestBuilder(BaseRequestBuilder):
     @dataclass
     class HuntingSavedFunctionsRequestBuilderGetQueryParameters():
         """
-        Get huntingSavedFunctions from security
+        Get the huntingSavedFunction objects accessible to the caller. The collection contains saved-function metadata without body. To retrieve a function's Kusto Query Language (KQL) body before editing, get the function by ID. Delegated calls respect the signed-in user's existing Defender hunting access. Application-only callers can retrieve only shared organizational functions.
         """
         def get_query_parameter(self,original_name: str) -> str:
             """
