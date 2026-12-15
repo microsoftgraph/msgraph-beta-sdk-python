@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from .enabled_apps.enabled_apps_request_builder import EnabledAppsRequestBuilder
     from .files_folder.files_folder_request_builder import FilesFolderRequestBuilder
     from .joined_users.joined_users_request_builder import JoinedUsersRequestBuilder
+    from .join_requests.join_requests_request_builder import JoinRequestsRequestBuilder
     from .members.members_request_builder import MembersRequestBuilder
     from .messages.messages_request_builder import MessagesRequestBuilder
     from .planner.planner_request_builder import PlannerRequestBuilder
@@ -209,6 +210,15 @@ class PrimaryChannelRequestBuilder(BaseRequestBuilder):
         from .files_folder.files_folder_request_builder import FilesFolderRequestBuilder
 
         return FilesFolderRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def join_requests(self) -> JoinRequestsRequestBuilder:
+        """
+        Provides operations to manage the joinRequests property of the microsoft.graph.channel entity.
+        """
+        from .join_requests.join_requests_request_builder import JoinRequestsRequestBuilder
+
+        return JoinRequestsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def joined_users(self) -> JoinedUsersRequestBuilder:

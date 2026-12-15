@@ -20,7 +20,7 @@ class HuntingSchemaFunctions(AdditionalDataHolder, BackedModel, Parsable):
     built_in_functions: Optional[list[HuntingSchemaBuiltInFunction]] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # Custom functions created by users, including shared functions accessible to all tenant users and personal functions visible only to their creator.
+    # Custom functions available to the caller. Delegated access includes tenant-shared functions and the signed-in user's personal functions. Application-only access includes tenant-shared functions, not private user functions.
     saved_functions: Optional[list[HuntingSchemaSavedFunction]] = None
     
     @staticmethod

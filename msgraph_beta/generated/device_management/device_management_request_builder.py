@@ -65,6 +65,7 @@ if TYPE_CHECKING:
     from .device_configuration_user_state_summaries.device_configuration_user_state_summaries_request_builder import DeviceConfigurationUserStateSummariesRequestBuilder
     from .device_custom_attribute_shell_scripts.device_custom_attribute_shell_scripts_request_builder import DeviceCustomAttributeShellScriptsRequestBuilder
     from .device_enrollment_configurations.device_enrollment_configurations_request_builder import DeviceEnrollmentConfigurationsRequestBuilder
+    from .device_e_sim_statuses.device_e_sim_statuses_request_builder import DeviceESimStatusesRequestBuilder
     from .device_health_scripts.device_health_scripts_request_builder import DeviceHealthScriptsRequestBuilder
     from .device_management_partners.device_management_partners_request_builder import DeviceManagementPartnersRequestBuilder
     from .device_management_scripts.device_management_scripts_request_builder import DeviceManagementScriptsRequestBuilder
@@ -817,6 +818,15 @@ class DeviceManagementRequestBuilder(BaseRequestBuilder):
         from .device_custom_attribute_shell_scripts.device_custom_attribute_shell_scripts_request_builder import DeviceCustomAttributeShellScriptsRequestBuilder
 
         return DeviceCustomAttributeShellScriptsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def device_e_sim_statuses(self) -> DeviceESimStatusesRequestBuilder:
+        """
+        Provides operations to manage the deviceESimStatuses property of the microsoft.graph.deviceManagement entity.
+        """
+        from .device_e_sim_statuses.device_e_sim_statuses_request_builder import DeviceESimStatusesRequestBuilder
+
+        return DeviceESimStatusesRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def device_enrollment_configurations(self) -> DeviceEnrollmentConfigurationsRequestBuilder:

@@ -16,11 +16,11 @@ class HuntingSchemaResult(AdditionalDataHolder, BackedModel, Parsable):
 
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
-    # Object containing the built-in functions and saved functions available to the user.
+    # Object containing the built-in functions and saved functions available to the caller.
     functions: Optional[HuntingSchemaFunctions] = None
     # The OdataType property
     odata_type: Optional[str] = None
-    # Collection of advanced hunting tables the user is authorized to query.
+    # Collection of advanced hunting tables the caller is authorized to query.
     tables: Optional[list[HuntingSchemaTable]] = None
     
     @staticmethod

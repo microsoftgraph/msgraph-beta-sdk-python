@@ -7,8 +7,10 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .aad_user_conversation_member_result import AadUserConversationMemberResult
+    from .channel_join_request_action_result import ChannelJoinRequestActionResult
     from .forward_to_chat_result import ForwardToChatResult
     from .public_error import PublicError
+    from .team_join_request_action_result import TeamJoinRequestActionResult
 
 @dataclass
 class ActionResultPart(AdditionalDataHolder, BackedModel, Parsable):
@@ -42,10 +44,18 @@ class ActionResultPart(AdditionalDataHolder, BackedModel, Parsable):
             from .aad_user_conversation_member_result import AadUserConversationMemberResult
 
             return AadUserConversationMemberResult()
+        if mapping_value.casefold() == "#microsoft.graph.channelJoinRequestActionResult".casefold():
+            from .channel_join_request_action_result import ChannelJoinRequestActionResult
+
+            return ChannelJoinRequestActionResult()
         if mapping_value.casefold() == "#microsoft.graph.forwardToChatResult".casefold():
             from .forward_to_chat_result import ForwardToChatResult
 
             return ForwardToChatResult()
+        if mapping_value.casefold() == "#microsoft.graph.teamJoinRequestActionResult".casefold():
+            from .team_join_request_action_result import TeamJoinRequestActionResult
+
+            return TeamJoinRequestActionResult()
         return ActionResultPart()
     
     def get_field_deserializers(self,) -> dict[str, Callable[[ParseNode], None]]:
@@ -54,12 +64,16 @@ class ActionResultPart(AdditionalDataHolder, BackedModel, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         from .aad_user_conversation_member_result import AadUserConversationMemberResult
+        from .channel_join_request_action_result import ChannelJoinRequestActionResult
         from .forward_to_chat_result import ForwardToChatResult
         from .public_error import PublicError
+        from .team_join_request_action_result import TeamJoinRequestActionResult
 
         from .aad_user_conversation_member_result import AadUserConversationMemberResult
+        from .channel_join_request_action_result import ChannelJoinRequestActionResult
         from .forward_to_chat_result import ForwardToChatResult
         from .public_error import PublicError
+        from .team_join_request_action_result import TeamJoinRequestActionResult
 
         fields: dict[str, Callable[[Any], None]] = {
             "error": lambda n : setattr(self, 'error', n.get_object_value(PublicError)),

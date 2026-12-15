@@ -354,6 +354,7 @@ if TYPE_CHECKING:
     from .certificate_connector_details import CertificateConnectorDetails
     from .change_tracked_entity import ChangeTrackedEntity
     from .channel import Channel
+    from .channel_join_request import ChannelJoinRequest
     from .chat import Chat
     from .chat_activity_statistics import ChatActivityStatistics
     from .chat_message import ChatMessage
@@ -433,6 +434,7 @@ if TYPE_CHECKING:
     from .community import Community
     from .company_subscription import CompanySubscription
     from .compliance_management_partner import ComplianceManagementPartner
+    from .conditional_access_policy_rule import ConditionalAccessPolicyRule
     from .conditional_access_root import ConditionalAccessRoot
     from .conditional_access_settings import ConditionalAccessSettings
     from .conditional_access_template import ConditionalAccessTemplate
@@ -600,6 +602,7 @@ if TYPE_CHECKING:
     from .device_enrollment_platform_restrictions_configuration import DeviceEnrollmentPlatformRestrictionsConfiguration
     from .device_enrollment_platform_restriction_configuration import DeviceEnrollmentPlatformRestrictionConfiguration
     from .device_enrollment_windows_hello_for_business_configuration import DeviceEnrollmentWindowsHelloForBusinessConfiguration
+    from .device_e_sim_status import DeviceESimStatus
     from .device_health_script import DeviceHealthScript
     from .device_health_script_assignment import DeviceHealthScriptAssignment
     from .device_health_script_device_state import DeviceHealthScriptDeviceState
@@ -838,6 +841,9 @@ if TYPE_CHECKING:
     from .externally_accessible_gcp_storage_bucket_finding import ExternallyAccessibleGcpStorageBucketFinding
     from .external_authentication_method import ExternalAuthenticationMethod
     from .external_authentication_method_configuration import ExternalAuthenticationMethodConfiguration
+    from .external_configuration_drift import ExternalConfigurationDrift
+    from .external_configuration_monitor import ExternalConfigurationMonitor
+    from .external_configuration_monitoring_result import ExternalConfigurationMonitoringResult
     from .external_connection import ExternalConnection
     from .external_connectors.connection_operation import ConnectionOperation
     from .external_connectors.connection_quota import ConnectionQuota
@@ -856,6 +862,7 @@ if TYPE_CHECKING:
     from .external_meeting_registration import ExternalMeetingRegistration
     from .external_origin_resource_connector import ExternalOriginResourceConnector
     from .external_profile import ExternalProfile
+    from .external_tenants import ExternalTenants
     from .external_users_self_service_sign_up_events_flow import ExternalUsersSelfServiceSignUpEventsFlow
     from .external_user_profile import ExternalUserProfile
     from .e_book_install_summary import EBookInstallSummary
@@ -1510,6 +1517,7 @@ if TYPE_CHECKING:
     from .passkey_profile import PasskeyProfile
     from .passwordless_microsoft_authenticator_authentication_method import PasswordlessMicrosoftAuthenticatorAuthenticationMethod
     from .password_authentication_method import PasswordAuthenticationMethod
+    from .password_authentication_method_configuration import PasswordAuthenticationMethodConfiguration
     from .payload import Payload
     from .payload_compatible_assignment_filter import PayloadCompatibleAssignmentFilter
     from .payload_response import PayloadResponse
@@ -1751,6 +1759,7 @@ if TYPE_CHECKING:
     from .security.audit_log_query import AuditLogQuery
     from .security.audit_log_record import AuditLogRecord
     from .security.authority_template import AuthorityTemplate
+    from .security.automation_root import AutomationRoot
     from .security.auto_auditing_configuration import AutoAuditingConfiguration
     from .security.case import Case
     from .security.cases_root import CasesRoot
@@ -2075,6 +2084,7 @@ if TYPE_CHECKING:
     from .teamwork_tag import TeamworkTag
     from .teamwork_tag_member import TeamworkTagMember
     from .team_info import TeamInfo
+    from .team_join_request import TeamJoinRequest
     from .team_template import TeamTemplate
     from .team_template_definition import TeamTemplateDefinition
     from .template import Template
@@ -3927,6 +3937,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .channel import Channel
 
             return Channel()
+        if mapping_value.casefold() == "#microsoft.graph.channelJoinRequest".casefold():
+            from .channel_join_request import ChannelJoinRequest
+
+            return ChannelJoinRequest()
         if mapping_value.casefold() == "#microsoft.graph.chat".casefold():
             from .chat import Chat
 
@@ -4244,6 +4258,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .compliance_management_partner import ComplianceManagementPartner
 
             return ComplianceManagementPartner()
+        if mapping_value.casefold() == "#microsoft.graph.conditionalAccessPolicyRule".casefold():
+            from .conditional_access_policy_rule import ConditionalAccessPolicyRule
+
+            return ConditionalAccessPolicyRule()
         if mapping_value.casefold() == "#microsoft.graph.conditionalAccessRoot".casefold():
             from .conditional_access_root import ConditionalAccessRoot
 
@@ -4916,6 +4934,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .device_enrollment_windows_hello_for_business_configuration import DeviceEnrollmentWindowsHelloForBusinessConfiguration
 
             return DeviceEnrollmentWindowsHelloForBusinessConfiguration()
+        if mapping_value.casefold() == "#microsoft.graph.deviceESimStatus".casefold():
+            from .device_e_sim_status import DeviceESimStatus
+
+            return DeviceESimStatus()
         if mapping_value.casefold() == "#microsoft.graph.deviceHealthScript".casefold():
             from .device_health_script import DeviceHealthScript
 
@@ -5869,6 +5891,18 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .external_authentication_method_configuration import ExternalAuthenticationMethodConfiguration
 
             return ExternalAuthenticationMethodConfiguration()
+        if mapping_value.casefold() == "#microsoft.graph.externalConfigurationDrift".casefold():
+            from .external_configuration_drift import ExternalConfigurationDrift
+
+            return ExternalConfigurationDrift()
+        if mapping_value.casefold() == "#microsoft.graph.externalConfigurationMonitor".casefold():
+            from .external_configuration_monitor import ExternalConfigurationMonitor
+
+            return ExternalConfigurationMonitor()
+        if mapping_value.casefold() == "#microsoft.graph.externalConfigurationMonitoringResult".casefold():
+            from .external_configuration_monitoring_result import ExternalConfigurationMonitoringResult
+
+            return ExternalConfigurationMonitoringResult()
         if mapping_value.casefold() == "#microsoft.graph.externalConnection".casefold():
             from .external_connection import ExternalConnection
             from .external_connectors.external_connection import ExternalConnection
@@ -5961,6 +5995,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .external_profile import ExternalProfile
 
             return ExternalProfile()
+        if mapping_value.casefold() == "#microsoft.graph.externalTenants".casefold():
+            from .external_tenants import ExternalTenants
+
+            return ExternalTenants()
         if mapping_value.casefold() == "#microsoft.graph.externalUserProfile".casefold():
             from .external_user_profile import ExternalUserProfile
 
@@ -8589,6 +8627,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .password_authentication_method import PasswordAuthenticationMethod
 
             return PasswordAuthenticationMethod()
+        if mapping_value.casefold() == "#microsoft.graph.passwordAuthenticationMethodConfiguration".casefold():
+            from .password_authentication_method_configuration import PasswordAuthenticationMethodConfiguration
+
+            return PasswordAuthenticationMethodConfiguration()
         if mapping_value.casefold() == "#microsoft.graph.passwordlessMicrosoftAuthenticatorAuthenticationMethod".casefold():
             from .passwordless_microsoft_authenticator_authentication_method import PasswordlessMicrosoftAuthenticatorAuthenticationMethod
 
@@ -9567,6 +9609,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .security.auto_auditing_configuration import AutoAuditingConfiguration
 
             return AutoAuditingConfiguration()
+        if mapping_value.casefold() == "#microsoft.graph.security.automationRoot".casefold():
+            from .security.automation_root import AutomationRoot
+
+            return AutomationRoot()
         if mapping_value.casefold() == "#microsoft.graph.security.case".casefold():
             from .ediscovery.case import Case
             from .security.case import Case
@@ -10749,6 +10795,10 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
             from .team_info import TeamInfo
 
             return TeamInfo()
+        if mapping_value.casefold() == "#microsoft.graph.teamJoinRequest".casefold():
+            from .team_join_request import TeamJoinRequest
+
+            return TeamJoinRequest()
         if mapping_value.casefold() == "#microsoft.graph.teamsAdministration.numberAssignment".casefold():
             from .teams_administration.number_assignment import NumberAssignment
 
@@ -12945,6 +12995,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .certificate_connector_details import CertificateConnectorDetails
         from .change_tracked_entity import ChangeTrackedEntity
         from .channel import Channel
+        from .channel_join_request import ChannelJoinRequest
         from .chat import Chat
         from .chat_activity_statistics import ChatActivityStatistics
         from .chat_message import ChatMessage
@@ -13024,6 +13075,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .community import Community
         from .company_subscription import CompanySubscription
         from .compliance_management_partner import ComplianceManagementPartner
+        from .conditional_access_policy_rule import ConditionalAccessPolicyRule
         from .conditional_access_root import ConditionalAccessRoot
         from .conditional_access_settings import ConditionalAccessSettings
         from .conditional_access_template import ConditionalAccessTemplate
@@ -13191,6 +13243,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .device_enrollment_platform_restrictions_configuration import DeviceEnrollmentPlatformRestrictionsConfiguration
         from .device_enrollment_platform_restriction_configuration import DeviceEnrollmentPlatformRestrictionConfiguration
         from .device_enrollment_windows_hello_for_business_configuration import DeviceEnrollmentWindowsHelloForBusinessConfiguration
+        from .device_e_sim_status import DeviceESimStatus
         from .device_health_script import DeviceHealthScript
         from .device_health_script_assignment import DeviceHealthScriptAssignment
         from .device_health_script_device_state import DeviceHealthScriptDeviceState
@@ -13429,6 +13482,9 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .externally_accessible_gcp_storage_bucket_finding import ExternallyAccessibleGcpStorageBucketFinding
         from .external_authentication_method import ExternalAuthenticationMethod
         from .external_authentication_method_configuration import ExternalAuthenticationMethodConfiguration
+        from .external_configuration_drift import ExternalConfigurationDrift
+        from .external_configuration_monitor import ExternalConfigurationMonitor
+        from .external_configuration_monitoring_result import ExternalConfigurationMonitoringResult
         from .external_connection import ExternalConnection
         from .external_connectors.connection_operation import ConnectionOperation
         from .external_connectors.connection_quota import ConnectionQuota
@@ -13447,6 +13503,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .external_meeting_registration import ExternalMeetingRegistration
         from .external_origin_resource_connector import ExternalOriginResourceConnector
         from .external_profile import ExternalProfile
+        from .external_tenants import ExternalTenants
         from .external_users_self_service_sign_up_events_flow import ExternalUsersSelfServiceSignUpEventsFlow
         from .external_user_profile import ExternalUserProfile
         from .e_book_install_summary import EBookInstallSummary
@@ -14101,6 +14158,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .passkey_profile import PasskeyProfile
         from .passwordless_microsoft_authenticator_authentication_method import PasswordlessMicrosoftAuthenticatorAuthenticationMethod
         from .password_authentication_method import PasswordAuthenticationMethod
+        from .password_authentication_method_configuration import PasswordAuthenticationMethodConfiguration
         from .payload import Payload
         from .payload_compatible_assignment_filter import PayloadCompatibleAssignmentFilter
         from .payload_response import PayloadResponse
@@ -14342,6 +14400,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .security.audit_log_query import AuditLogQuery
         from .security.audit_log_record import AuditLogRecord
         from .security.authority_template import AuthorityTemplate
+        from .security.automation_root import AutomationRoot
         from .security.auto_auditing_configuration import AutoAuditingConfiguration
         from .security.case import Case
         from .security.cases_root import CasesRoot
@@ -14666,6 +14725,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .teamwork_tag import TeamworkTag
         from .teamwork_tag_member import TeamworkTagMember
         from .team_info import TeamInfo
+        from .team_join_request import TeamJoinRequest
         from .team_template import TeamTemplate
         from .team_template_definition import TeamTemplateDefinition
         from .template import Template
@@ -15439,6 +15499,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .certificate_connector_details import CertificateConnectorDetails
         from .change_tracked_entity import ChangeTrackedEntity
         from .channel import Channel
+        from .channel_join_request import ChannelJoinRequest
         from .chat import Chat
         from .chat_activity_statistics import ChatActivityStatistics
         from .chat_message import ChatMessage
@@ -15518,6 +15579,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .community import Community
         from .company_subscription import CompanySubscription
         from .compliance_management_partner import ComplianceManagementPartner
+        from .conditional_access_policy_rule import ConditionalAccessPolicyRule
         from .conditional_access_root import ConditionalAccessRoot
         from .conditional_access_settings import ConditionalAccessSettings
         from .conditional_access_template import ConditionalAccessTemplate
@@ -15685,6 +15747,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .device_enrollment_platform_restrictions_configuration import DeviceEnrollmentPlatformRestrictionsConfiguration
         from .device_enrollment_platform_restriction_configuration import DeviceEnrollmentPlatformRestrictionConfiguration
         from .device_enrollment_windows_hello_for_business_configuration import DeviceEnrollmentWindowsHelloForBusinessConfiguration
+        from .device_e_sim_status import DeviceESimStatus
         from .device_health_script import DeviceHealthScript
         from .device_health_script_assignment import DeviceHealthScriptAssignment
         from .device_health_script_device_state import DeviceHealthScriptDeviceState
@@ -15923,6 +15986,9 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .externally_accessible_gcp_storage_bucket_finding import ExternallyAccessibleGcpStorageBucketFinding
         from .external_authentication_method import ExternalAuthenticationMethod
         from .external_authentication_method_configuration import ExternalAuthenticationMethodConfiguration
+        from .external_configuration_drift import ExternalConfigurationDrift
+        from .external_configuration_monitor import ExternalConfigurationMonitor
+        from .external_configuration_monitoring_result import ExternalConfigurationMonitoringResult
         from .external_connection import ExternalConnection
         from .external_connectors.connection_operation import ConnectionOperation
         from .external_connectors.connection_quota import ConnectionQuota
@@ -15941,6 +16007,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .external_meeting_registration import ExternalMeetingRegistration
         from .external_origin_resource_connector import ExternalOriginResourceConnector
         from .external_profile import ExternalProfile
+        from .external_tenants import ExternalTenants
         from .external_users_self_service_sign_up_events_flow import ExternalUsersSelfServiceSignUpEventsFlow
         from .external_user_profile import ExternalUserProfile
         from .e_book_install_summary import EBookInstallSummary
@@ -16595,6 +16662,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .passkey_profile import PasskeyProfile
         from .passwordless_microsoft_authenticator_authentication_method import PasswordlessMicrosoftAuthenticatorAuthenticationMethod
         from .password_authentication_method import PasswordAuthenticationMethod
+        from .password_authentication_method_configuration import PasswordAuthenticationMethodConfiguration
         from .payload import Payload
         from .payload_compatible_assignment_filter import PayloadCompatibleAssignmentFilter
         from .payload_response import PayloadResponse
@@ -16836,6 +16904,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .security.audit_log_query import AuditLogQuery
         from .security.audit_log_record import AuditLogRecord
         from .security.authority_template import AuthorityTemplate
+        from .security.automation_root import AutomationRoot
         from .security.auto_auditing_configuration import AutoAuditingConfiguration
         from .security.case import Case
         from .security.cases_root import CasesRoot
@@ -17160,6 +17229,7 @@ class Entity(AdditionalDataHolder, BackedModel, Parsable):
         from .teamwork_tag import TeamworkTag
         from .teamwork_tag_member import TeamworkTagMember
         from .team_info import TeamInfo
+        from .team_join_request import TeamJoinRequest
         from .team_template import TeamTemplate
         from .team_template_definition import TeamTemplateDefinition
         from .template import Template
