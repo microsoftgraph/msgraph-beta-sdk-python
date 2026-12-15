@@ -18,9 +18,9 @@ class HuntingQueryResults(AdditionalDataHolder, BackedModel, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
     # The OdataType property
     odata_type: Optional[str] = None
-    # The results of the hunting query.
+    # The rows returned by the query.
     results: Optional[list[HuntingRowResult]] = None
-    # The schema for the response.
+    # The name and data type of each result column.
     schema: Optional[list[SinglePropertySchema]] = None
     
     @staticmethod

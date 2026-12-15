@@ -70,7 +70,7 @@ class GovernanceRequestsRequestBuilder(BaseRequestBuilder):
     
     async def post(self,body: GovernanceRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> Optional[GovernanceRequest]:
         """
-        Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+        Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: Optional[GovernanceRequest]
@@ -105,7 +105,7 @@ class GovernanceRequestsRequestBuilder(BaseRequestBuilder):
     
     def to_post_request_information(self,body: GovernanceRequest, request_configuration: Optional[RequestConfiguration[QueryParameters]] = None) -> RequestInformation:
         """
-        Create a new governanceRequest to establish a governance relationship with a governed tenant. The governed tenant can then accept or reject the request.
+        Create a governanceRequest to establish a governance relationship with a governed tenant or request renewal of an active relationship. The governed tenant can then accept or reject the request.
         param body: The request body
         param request_configuration: Configuration for the request such as headers, query parameters, and middleware options.
         Returns: RequestInformation

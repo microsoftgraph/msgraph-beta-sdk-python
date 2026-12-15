@@ -17,7 +17,7 @@ class MigrationSource(AdditionalDataHolder, BackedModel, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
     # The OdataType property
     odata_type: Optional[str] = None
-    # The tenantId property
+    # ID of the tenant that contains the source. Read-only.
     tenant_id: Optional[str] = None
     
     @staticmethod

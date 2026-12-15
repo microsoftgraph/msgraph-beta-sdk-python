@@ -57,6 +57,7 @@ if TYPE_CHECKING:
     from .service_provisioning_errors.service_provisioning_errors_request_builder import ServiceProvisioningErrorsRequestBuilder
     from .settings.settings_request_builder import SettingsRequestBuilder
     from .sites.sites_request_builder import SitesRequestBuilder
+    from .sponsor_of.sponsor_of_request_builder import SponsorOfRequestBuilder
     from .subscribe_by_mail.subscribe_by_mail_request_builder import SubscribeByMailRequestBuilder
     from .team.team_request_builder import TeamRequestBuilder
     from .threads.threads_request_builder import ThreadsRequestBuilder
@@ -557,6 +558,15 @@ class GroupItemRequestBuilder(BaseRequestBuilder):
         from .sites.sites_request_builder import SitesRequestBuilder
 
         return SitesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def sponsor_of(self) -> SponsorOfRequestBuilder:
+        """
+        Provides operations to manage the sponsorOf property of the microsoft.graph.group entity.
+        """
+        from .sponsor_of.sponsor_of_request_builder import SponsorOfRequestBuilder
+
+        return SponsorOfRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def subscribe_by_mail(self) -> SubscribeByMailRequestBuilder:

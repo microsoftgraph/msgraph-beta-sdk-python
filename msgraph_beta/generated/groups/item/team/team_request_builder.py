@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from .group.group_request_builder import GroupRequestBuilder
     from .incoming_channels.incoming_channels_request_builder import IncomingChannelsRequestBuilder
     from .installed_apps.installed_apps_request_builder import InstalledAppsRequestBuilder
+    from .join_requests.join_requests_request_builder import JoinRequestsRequestBuilder
     from .members.members_request_builder import MembersRequestBuilder
     from .operations.operations_request_builder import OperationsRequestBuilder
     from .owners.owners_request_builder import OwnersRequestBuilder
@@ -243,6 +244,15 @@ class TeamRequestBuilder(BaseRequestBuilder):
         from .installed_apps.installed_apps_request_builder import InstalledAppsRequestBuilder
 
         return InstalledAppsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def join_requests(self) -> JoinRequestsRequestBuilder:
+        """
+        Provides operations to manage the joinRequests property of the microsoft.graph.team entity.
+        """
+        from .join_requests.join_requests_request_builder import JoinRequestsRequestBuilder
+
+        return JoinRequestsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def members(self) -> MembersRequestBuilder:

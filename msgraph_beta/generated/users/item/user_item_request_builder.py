@@ -16,6 +16,7 @@ from warnings import warn
 if TYPE_CHECKING:
     from ...models.o_data_errors.o_data_error import ODataError
     from ...models.user import User
+    from .accessible_tenants.accessible_tenants_request_builder import AccessibleTenantsRequestBuilder
     from .activities.activities_request_builder import ActivitiesRequestBuilder
     from .adhoc_calls.adhoc_calls_request_builder import AdhocCallsRequestBuilder
     from .agreement_acceptances.agreement_acceptances_request_builder import AgreementAcceptancesRequestBuilder
@@ -347,6 +348,15 @@ class UserItemRequestBuilder(BaseRequestBuilder):
         if raw_url is None:
             raise TypeError("raw_url cannot be null.")
         return UserItemRequestBuilder(self.request_adapter, raw_url)
+    
+    @property
+    def accessible_tenants(self) -> AccessibleTenantsRequestBuilder:
+        """
+        Provides operations to manage the accessibleTenants property of the microsoft.graph.user entity.
+        """
+        from .accessible_tenants.accessible_tenants_request_builder import AccessibleTenantsRequestBuilder
+
+        return AccessibleTenantsRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def activities(self) -> ActivitiesRequestBuilder:

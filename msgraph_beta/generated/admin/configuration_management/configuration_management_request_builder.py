@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from .configuration_snapshots.configuration_snapshots_request_builder import ConfigurationSnapshotsRequestBuilder
     from .configuration_snapshot_jobs.configuration_snapshot_jobs_request_builder import ConfigurationSnapshotJobsRequestBuilder
     from .configuration_templates.configuration_templates_request_builder import ConfigurationTemplatesRequestBuilder
+    from .external_tenants.external_tenants_request_builder import ExternalTenantsRequestBuilder
 
 class ConfigurationManagementRequestBuilder(BaseRequestBuilder):
     """
@@ -79,5 +80,14 @@ class ConfigurationManagementRequestBuilder(BaseRequestBuilder):
         from .configuration_templates.configuration_templates_request_builder import ConfigurationTemplatesRequestBuilder
 
         return ConfigurationTemplatesRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def external_tenants(self) -> ExternalTenantsRequestBuilder:
+        """
+        Provides operations to manage the externalTenants property of the microsoft.graph.configurationManagement entity.
+        """
+        from .external_tenants.external_tenants_request_builder import ExternalTenantsRequestBuilder
+
+        return ExternalTenantsRequestBuilder(self.request_adapter, self.path_parameters)
     
 

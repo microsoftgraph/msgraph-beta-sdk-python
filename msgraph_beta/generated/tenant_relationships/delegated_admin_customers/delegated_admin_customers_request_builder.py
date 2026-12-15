@@ -18,6 +18,7 @@ if TYPE_CHECKING:
     from ...models.delegated_admin_customer_collection_response import DelegatedAdminCustomerCollectionResponse
     from ...models.o_data_errors.o_data_error import ODataError
     from .count.count_request_builder import CountRequestBuilder
+    from .filter_by_current_user.filter_by_current_user_request_builder import FilterByCurrentUserRequestBuilder
     from .item.delegated_admin_customer_item_request_builder import DelegatedAdminCustomerItemRequestBuilder
 
 class DelegatedAdminCustomersRequestBuilder(BaseRequestBuilder):
@@ -135,6 +136,15 @@ class DelegatedAdminCustomersRequestBuilder(BaseRequestBuilder):
         from .count.count_request_builder import CountRequestBuilder
 
         return CountRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def filter_by_current_user(self) -> FilterByCurrentUserRequestBuilder:
+        """
+        Provides operations to call the filterByCurrentUser method.
+        """
+        from .filter_by_current_user.filter_by_current_user_request_builder import FilterByCurrentUserRequestBuilder
+
+        return FilterByCurrentUserRequestBuilder(self.request_adapter, self.path_parameters)
     
     @dataclass
     class DelegatedAdminCustomersRequestBuilderGetQueryParameters():

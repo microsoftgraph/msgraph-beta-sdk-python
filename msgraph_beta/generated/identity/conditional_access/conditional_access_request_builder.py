@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from .deleted_items.deleted_items_request_builder import DeletedItemsRequestBuilder
     from .evaluate.evaluate_request_builder import EvaluateRequestBuilder
     from .named_locations.named_locations_request_builder import NamedLocationsRequestBuilder
+    from .plans.plans_request_builder import PlansRequestBuilder
     from .policies.policies_request_builder import PoliciesRequestBuilder
     from .settings.settings_request_builder import SettingsRequestBuilder
     from .templates.templates_request_builder import TemplatesRequestBuilder
@@ -83,6 +84,15 @@ class ConditionalAccessRequestBuilder(BaseRequestBuilder):
         from .named_locations.named_locations_request_builder import NamedLocationsRequestBuilder
 
         return NamedLocationsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def plans(self) -> PlansRequestBuilder:
+        """
+        Provides operations to manage the plans property of the microsoft.graph.conditionalAccessRoot entity.
+        """
+        from .plans.plans_request_builder import PlansRequestBuilder
+
+        return PlansRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def policies(self) -> PoliciesRequestBuilder:
