@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.69.0](https://github.com/microsoftgraph/msgraph-beta-sdk-python/compare/v1.68.0...v1.69.0) (2026-12-15)
+
+
+### Features
+
+* update beta generated models and request builders ([#1205](https://github.com/microsoftgraph/msgraph-beta-sdk-python/issues/1205)) ([ac56bb8](https://github.com/microsoftgraph/msgraph-beta-sdk-python/commit/ac56bb84b8428e9eae407533976bfb6ebdbe6bcc))
+
 ## [1.68.0](https://github.com/microsoftgraph/msgraph-beta-sdk-python/compare/v1.67.0...v1.68.0) (2026-12-03)
 
 
